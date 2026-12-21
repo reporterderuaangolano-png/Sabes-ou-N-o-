@@ -1,0 +1,45 @@
+
+workflows:
+  android-apk:
+    name: Sabes ou Não Sabes - Android APK
+    max_build_duration: 60
+
+    instance_type: linux_x2
+
+    environment:
+      node: 20
+      java: 17
+
+    scripts:
+      - name: Entrar na pasta do projecto
+        script: |
+          cd sabes-app/sabes-ou-nao-sabes-app
+
+      - name: Instalar dependências
+        script: |
+          cd sabes-app/sabes-ou-nao-sabes-app
+          npm ci
+
+      - name: Executar testes
+        script: |
+          cd sabes-app/sabes-ou-nao-sabes-app
+          npm test
+
+      - name: Construir aplicação Web
+        script: |
+          cd sabes-app/sabes-ou-nao-sabes-app
+          npm run build:web
+
+      - name: Sincronizar Capacitor Android
+        script: |
+          cd sabes-app/sabes-ou-nao-sabes-app
+          npx cap sync android
+
+      - name: Gerar APK
+        script: |
+          cd sabes-app/sabes-ou-nao-sabes-app/android
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+    artifacts:
+      - sabes-app/sabes-ou-nao-sabes-app/android/app/build/outputs/apk/debug/*.apk
