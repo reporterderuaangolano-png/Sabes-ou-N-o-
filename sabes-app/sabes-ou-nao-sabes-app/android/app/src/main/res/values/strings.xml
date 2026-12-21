@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sabes ou Não Sabes?</string>
+    <string name="title_activity_main">Sabes ou Não Sabes?</string>
+    <string name="package_name">com.example.sabesounaosabes</string>
+    <string name="custom_url_scheme">com.example.sabesounaosabes</string>
+</resources>

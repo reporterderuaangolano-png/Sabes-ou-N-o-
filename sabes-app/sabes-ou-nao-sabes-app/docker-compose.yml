@@ -1,0 +1,16 @@
+# Local: docker compose up --build  ->  http://localhost:8080
+# Produção com HTTPS automático: docker compose --profile https up -d --build (editar deploy/Caddyfile)
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports: ["8080:80"]
+  caddy:
+    image: caddy:2
+    profiles: ["https"]
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes: ["./deploy/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy_data:/data"]
+    depends_on: [app]
+volumes:
+  caddy_data:

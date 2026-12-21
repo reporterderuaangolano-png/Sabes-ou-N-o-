@@ -1,0 +1,11 @@
+{
+ "appId": "com.example.sabesounaosabes",
+ "appName": "Sabes ou Não Sabes?",
+ "webDir": "www",
+ "server": {
+  "androidScheme": "https"
+ },
+ "ios": {
+  "contentInset": "never"
+ }
+}
